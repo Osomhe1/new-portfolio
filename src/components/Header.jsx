@@ -42,13 +42,13 @@ const Header = () => {
                   lineHeight="1.6"
                   verticalAlign="middle"
                 >
-                  I'm{" "}
+                  I&apos;m{" "}
                   <Text as="span" fontWeight="semibold">
                     Osomhe Aleogho
                   </Text>
-                  , a <strong>Software Developer</strong> with a passion for
-                  creating beautiful, intuitive, and accessible experiences.
-                  Find some of my work below.
+                  , a <strong>Software Engineer</strong> building scalable{" "}
+                  <strong>web and mobile</strong> experiences across fintech,
+                  commerce, logistics, and SaaS. Find some of my work below.
                 </Text>
                 <Flex align="center" mt="4">
                   <Button
