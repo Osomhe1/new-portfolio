@@ -1,136 +1,121 @@
-import React from 'react'
-import { Container, Flex, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import React from "react";
+import { Container, Flex, SimpleGrid, Text } from "@chakra-ui/react";
 import {
   SiGit,
   SiTailwindcss,
-  SiBootstrap,
-  SiMaterialui,
+  SiTypescript,
+  SiExpo,
+  SiRedux,
+  SiNodedotjs,
   SiChakraui,
-} from 'react-icons/si'
-import { RiReactjsFill, RiVuejsFill } from 'react-icons/ri'
-import { TbBrandNextjs } from 'react-icons/tb'
-import { CgFigma } from 'react-icons/cg'
+} from "react-icons/si";
+import { RiReactjsFill, RiVuejsFill } from "react-icons/ri";
+import { TbBrandNextjs } from "react-icons/tb";
+import { CgFigma } from "react-icons/cg";
 
 const items = [
   {
-    name: 'React JS',
-    link: 'https://reactjs.org',
-    icon: <RiReactjsFill size='65' />,
+    name: "React",
+    link: "https://react.dev",
+    icon: <RiReactjsFill size="56" />,
   },
   {
-    name: 'Next JS',
-    link: 'https://nextjs.org',
-    icon: <TbBrandNextjs size='65' />,
+    name: "Next.js",
+    link: "https://nextjs.org",
+    icon: <TbBrandNextjs size="56" />,
   },
   {
-    name: 'Tailwind CSS',
-    link: 'https://tailwindcss.com',
-    icon: <SiTailwindcss size='65' />,
+    name: "TypeScript",
+    link: "https://www.typescriptlang.org",
+    icon: <SiTypescript size="50" />,
   },
   {
-    name: 'Vue JS',
-    link: 'https://vuejs.org',
-    icon: <RiVuejsFill size='65' />,
+    name: "React Native",
+    link: "https://reactnative.dev",
+    icon: <RiReactjsFill size="56" />,
   },
   {
-    name: 'Bootstrap ',
-    link: 'https://react-bootstrap.netlify.app/docs/getting-started/introduction',
-    icon: <SiBootstrap size='65' />,
+    name: "Expo",
+    link: "https://expo.dev",
+    icon: <SiExpo size="50" />,
   },
   {
-    name: 'Material UI ',
-    link: 'https://mui.com/material-ui/',
-    icon: <SiMaterialui size='65' />,
+    name: "Tailwind CSS",
+    link: "https://tailwindcss.com",
+    icon: <SiTailwindcss size="56" />,
   },
   {
-    name: 'Chakra UI ',
-    link: 'https://chakra-ui.com/getting-started',
-    icon: <SiChakraui size='65' />,
-  },
-  { name: 'Git', link: 'https://git-scm.com/', icon: <SiGit size='55' /> },
-  {
-    name: 'Figma',
-    link: 'https://www.figma.com/',
-    icon: <CgFigma size='55' />,
+    name: "Redux",
+    link: "https://redux-toolkit.js.org",
+    icon: <SiRedux size="50" />,
   },
   {
-    name: 'React Native',
-    link: 'https://reactnative.dev/docs/getting-started',
-    icon: <RiReactjsFill size='65' />,
+    name: "Node.js",
+    link: "https://nodejs.org",
+    icon: <SiNodedotjs size="52" />,
   },
-]
+  {
+    name: "Vue.js",
+    link: "https://vuejs.org",
+    icon: <RiVuejsFill size="54" />,
+  },
+  {
+    name: "Chakra UI",
+    link: "https://chakra-ui.com",
+    icon: <SiChakraui size="52" />,
+  },
+  {
+    name: "Git",
+    link: "https://git-scm.com/",
+    icon: <SiGit size="50" />,
+  },
+  {
+    name: "Figma",
+    link: "https://www.figma.com/",
+    icon: <CgFigma size="50" />,
+  },
+];
 
 const Technologies = () => {
   return (
-    <Container maxW='6xl' py='36'>
+    <Container maxW="6xl" py={{ base: "24", md: "36" }}>
       <Text
-        fontSize={{ base: '1.7rem', md: '2.2rem' }}
-        maxW='550'
-        fontWeight='medium'
+        fontSize={{ base: "1.7rem", md: "2.2rem" }}
+        maxW="550"
+        fontWeight="medium"
       >
-        A few technologies I've been working with recently
+        A few technologies I&apos;ve been working with recently
       </Text>
       <SimpleGrid
-        display={{ base: 'grid', md: 'none' }}
-        columns={{ base: 3, md: 6 }}
-        spacing='10'
-        mt='20'
-        textAlign='center'
+        columns={{ base: 3, sm: 4, md: 6 }}
+        spacing={{ base: 8, md: 12 }}
+        mt={{ base: 14, md: 20 }}
       >
-        {items.map((item, index) => {
-          return (
-            <Flex
-              as='a'
-              href={item.link}
-              target='_blank'
-              key={index}
-              title={item.name}
-              align='center'
-              opacity='.9'
-              transform='scale(.9)'
-            >
-              {item.icon}
-            </Flex>
-          )
-        })}
+        {items.map((item) => (
+          <Flex
+            as="a"
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            key={item.name}
+            title={item.name}
+            direction="column"
+            align="center"
+            justify="center"
+            gap="3"
+            opacity=".85"
+            transition="all 0.2s ease"
+            _hover={{ opacity: 1, transform: "translateY(-4px)" }}
+          >
+            {item.icon}
+            <Text fontSize="xs" fontWeight="medium" opacity="0.75" textAlign="center">
+              {item.name}
+            </Text>
+          </Flex>
+        ))}
       </SimpleGrid>
-      <VStack
-        display={{ base: 'none', md: 'flex' }}
-        spacing='10'
-        align='stretch'
-        mt='20'
-      >
-        <Flex direction='row' justify='space-between' align='center'>
-          {items.slice(0, 6).map((item, index) => (
-            <Flex
-              as='a'
-              href={item.link}
-              target='_blank'
-              key={index}
-              title={item.name}
-              opacity='.9'
-            >
-              {item.icon}
-            </Flex>
-          ))}
-        </Flex>
-        <Flex direction='row' justify='space-between' align='center'>
-          {items.slice(6, 12).map((item, index) => (
-            <Flex
-              as='a'
-              href={item.link}
-              target='_blank'
-              key={index}
-              title={item.name}
-              opacity='.9'
-            >
-              {item.icon}
-            </Flex>
-          ))}
-        </Flex>
-      </VStack>
     </Container>
-  )
-}
+  );
+};
 
-export default Technologies
+export default Technologies;
